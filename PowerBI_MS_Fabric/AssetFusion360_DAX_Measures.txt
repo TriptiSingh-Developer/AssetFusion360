@@ -1,0 +1,322 @@
+// AssetFusion360 | DAX KPI library
+// Proposed reconstruction from verified Gold schemas and dashboard labels; not an export from the PBIX.
+// Create each measure individually in Power BI. Map the following label columns in Power Query before using marked measures: dim_asset[asset_status_name], fact_workorders[priority_name], fact_workorders[job_type_name], fact_labor[occupation_type_name], fact_transactions[transaction_type_name], fact_transactions[transaction_status_name], fact_transaction_details[detail_type_name]. Validate raw-to-label mapping against distinct raw codes and business definitions; do not assume raw codes equal display labels.
+// Mark dim_date as date table and relate date-only keys to facts. Validate filter direction and avoid ambiguous active paths. Currency formatting assumes a verified common currency. The screenshot figures are filtered snapshots, not full warehouse totals.
+
+
+// K01 | Assets | Schema-grounded
+// Count unique asset identities. Inventory snapshot; fact dates do not necessarily filter assets.
+Total Assets =
+DISTINCTCOUNT('dim_asset'[asset_identity])
+
+// K02 | Assets | Schema-grounded
+// Sum recorded asset values. Missing values remain blank; not market value.
+Total Asset Value =
+SUM('dim_asset'[asset_value])
+
+// K03 | Assets | Schema-grounded
+// Mean of recorded nonblank values. Not total value divided by every asset.
+Average Asset Value =
+AVERAGE('dim_asset'[asset_value])
+
+// K08 | Work Orders | Schema-grounded
+// Count unique work-order identities. 
+Total Work Orders =
+DISTINCTCOUNT('fact_workorders'[workorder_identity])
+
+// K21 | Labor | Schema-grounded
+// Count labor bookings. 
+Total Labor Records =
+COUNTROWS('fact_labor')
+
+// K22 | Labor | Schema-grounded
+// Sum signed booked hours. Retain negative corrections.
+Total Labor Hours =
+SUM('fact_labor'[labor_hours])
+
+// K23 | Labor | Schema-grounded
+// Sum signed recorded labor cost. Do not multiply totals or sum labor rate.
+Total Labor Cost =
+SUM('fact_labor'[labor_cost])
+
+// K24 | Labor | Schema-grounded
+// Unweighted mean recorded hourly rate. Zero rates retained; distinct from effective cost per hour.
+Average Labor Rate =
+AVERAGE('fact_labor'[labor_rate])
+
+// K35 | Transactions | Schema-grounded
+// Count unique transaction headers. 
+Total Transactions =
+DISTINCTCOUNT('fact_transactions'[transaction_identity])
+
+// K44 | Materials | Schema-grounded
+// Count transaction detail lines (all detail types). If business definition excludes nonmaterial rows, add validated detail-type filter.
+Total Material Records =
+COUNTROWS('fact_transaction_details')
+
+// K45 | Materials | Schema-grounded
+// Signed quantity multiplied by unit price, summed by detail line. Estimated signed transaction value, not certified expense; validate sign and currency.
+Net Material Transaction Value =
+SUMX('fact_transaction_details', 'fact_transaction_details'[quantity] * 'fact_transaction_details'[unit_price])
+
+// K46 | Materials | Schema-grounded
+// Sum signed quantities only when one nonblank unit is in scope. Use unit-of-measure slicer; do not add incompatible quantities.
+Total Quantity (Single UOM) =
+IF(HASONEVALUE('fact_transaction_details'[part_uom]) && NOT ISBLANK(SELECTEDVALUE('fact_transaction_details'[part_uom])), SUM('fact_transaction_details'[quantity]), BLANK())
+
+// K47 | Materials | Schema-grounded
+// Mean of nonblank detail unit prices. Interpret within comparable parts/UOM; unweighted.
+Average Unit Price =
+AVERAGE('fact_transaction_details'[unit_price])
+
+// K48 | Materials | Schema-grounded
+// Sum unit price values only to reproduce legacy visual. Not spend or material value; replace waterfall with validated transaction value.
+Sum of Unit Price (Diagnostic) =
+SUM('fact_transaction_details'[unit_price])
+
+// K04 | Assets | Mapping required
+// Count assets in the mapped status. Proposed label mapping; confirm repair status business scope.
+In-Service Assets =
+CALCULATE([Total Assets], KEEPFILTERS('dim_asset'[asset_status_name] = "In Service"))
+
+// K05 | Assets | Mapping required
+// Count assets in the mapped status. Proposed label mapping; confirm repair status business scope.
+Assets Under Repair =
+CALCULATE([Total Assets], KEEPFILTERS('dim_asset'[asset_status_name] = "Repair In-House"))
+
+// K06 | Assets | Mapping required
+// Count assets in validated suspension statuses. Screenshot labels; verify category mapping.
+Suspended Assets =
+CALCULATE([Total Assets], KEEPFILTERS('dim_asset'[asset_status_name] IN {"SUSN", "Suspended", "SUSL"}))
+
+// K09 | Work Orders | Schema-grounded
+// Orders with a recorded completion timestamp. Timestamp proxy, not certified status definition.
+Total Completed Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS(NOT ISBLANK('fact_workorders'[completed_at])))
+
+// K10 | Work Orders | Schema-grounded
+// Orders without a completion timestamp. Timestamp proxy; not a historical backlog reconstruction.
+Total Incomplete Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS(ISBLANK('fact_workorders'[completed_at])))
+
+// K12 | Work Orders | Mapping required
+// Orders with the selected priority. Mapping label must be validated.
+Urgent Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[priority_name] = "Urgent"))
+
+// K13 | Work Orders | Mapping required
+// Orders with the selected priority. Mapping label must be validated.
+High Priority Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[priority_name] = "High"))
+
+// K14 | Work Orders | Mapping required
+// Orders in either immediate-attention priority. Confirm exact mapped labels and whether urgent belongs in this KPI.
+Immediate Attention Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[priority_name] IN {"Immediate Attention - Priority I", "Immediate Attention - Priority II"}))
+
+// K16 | Work Orders | Schema-grounded
+// Orders coded CM. CM verified in AssetGuard feature engineering.
+Corrective Maintenance Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[job_type] = "CM"))
+
+// K17 | Work Orders | Mapping required
+// Orders mapped to preventive maintenance. Verify whether screenshot uses job type or planned-preventive work-order type.
+Preventive Maintenance Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[job_type_name] = "Preventive Maintenance"))
+
+// K25 | Labor | Schema-grounded
+// Recorded cost divided by signed booked hours. 
+Effective Labor Cost per Hour =
+DIVIDE([Total Labor Cost], [Total Labor Hours])
+
+// K26 | Labor | Mapping required
+// Sum labor hours for Normal Time. Mapping label must be validated.
+Regular Labor Hours =
+CALCULATE([Total Labor Hours], KEEPFILTERS('fact_labor'[occupation_type_name] = "Normal Time"))
+
+// K27 | Labor | Mapping required
+// Sum labor cost for Normal Time. Mapping label must be validated.
+Regular Labor Cost =
+CALCULATE([Total Labor Cost], KEEPFILTERS('fact_labor'[occupation_type_name] = "Normal Time"))
+
+// K28 | Labor | Mapping required
+// Sum labor hours for Overtime. Mapping label must be validated.
+Overtime Labor Hours =
+CALCULATE([Total Labor Hours], KEEPFILTERS('fact_labor'[occupation_type_name] = "Overtime"))
+
+// K29 | Labor | Mapping required
+// Sum labor cost for Overtime. Mapping label must be validated.
+Overtime Labor Cost =
+CALCULATE([Total Labor Cost], KEEPFILTERS('fact_labor'[occupation_type_name] = "Overtime"))
+
+// K32 | Labor | Relationship review
+// Matched labor for work orders in current filter context. Retains both labor date and work-order scope; check intended date policy.
+Labor Cost by Work Order =
+CALCULATE([Total Labor Cost], KEEPFILTERS('fact_labor'[workorder_match_status] = "MATCHED"), TREATAS(VALUES('fact_workorders'[workorder_code]), 'fact_labor'[workorder_code]))
+
+// K33 | Labor | Relationship review
+// Matched labor for work orders in current filter context. Retains both labor date and work-order scope; check intended date policy.
+Labor Hours by Work Order =
+CALCULATE([Total Labor Hours], KEEPFILTERS('fact_labor'[workorder_match_status] = "MATCHED"), TREATAS(VALUES('fact_workorders'[workorder_code]), 'fact_labor'[workorder_code]))
+
+// K36 | Transactions | Mapping required
+// Count headers mapped to Inventory Correction. Verify exact status/type labels, including cancellation spelling.
+Inventory Correction Transactions =
+CALCULATE([Total Transactions], KEEPFILTERS('fact_transactions'[transaction_type_name] = "Inventory Correction"))
+
+// K37 | Transactions | Mapping required
+// Count headers mapped to Material Issue. Verify exact status/type labels, including cancellation spelling.
+Material Issue Transactions =
+CALCULATE([Total Transactions], KEEPFILTERS('fact_transactions'[transaction_type_name] = "Material Issue"))
+
+// K38 | Transactions | Mapping required
+// Count headers mapped to Material Receipt. Verify exact status/type labels, including cancellation spelling.
+Material Receipt Transactions =
+CALCULATE([Total Transactions], KEEPFILTERS('fact_transactions'[transaction_type_name] = "Material Receipt"))
+
+// K39 | Transactions | Mapping required
+// Count headers mapped to Approved. Verify exact status/type labels, including cancellation spelling.
+Approved Transactions =
+CALCULATE([Total Transactions], KEEPFILTERS('fact_transactions'[transaction_status_name] = "Approved"))
+
+// K40 | Transactions | Mapping required
+// Count headers mapped to Cancelled. Verify exact status/type labels, including cancellation spelling.
+Cancelled Transactions =
+CALCULATE([Total Transactions], KEEPFILTERS('fact_transactions'[transaction_status_name] = "Cancelled"))
+
+// K43 | Transactions | Relationship review
+// Count matched transaction headers represented by selected detail lines. Use when detail/part slicers should constrain header counts; avoid bidirectional facts.
+Transactions by Selected Part =
+CALCULATE([Total Transactions], TREATAS(CALCULATETABLE(VALUES('fact_transaction_details'[transaction_code]), KEEPFILTERS('fact_transaction_details'[transaction_match_status] = "MATCHED")), 'fact_transactions'[transaction_code]))
+
+// K49 | Materials | Mapping required
+// Signed value of detail lines mapped to material issue. Confirm detail type mapping and issue sign; not actual expense.
+Material Issue Value =
+CALCULATE([Net Material Transaction Value], KEEPFILTERS('fact_transaction_details'[detail_type_name] = "Material Issue"))
+
+// K53 | Time Intelligence | Schema-grounded
+// Same selected calendar dates shifted one year. Mark date table; compare like-for-like partial years.
+Work Orders Previous Year =
+CALCULATE([Total Work Orders], SAMEPERIODLASTYEAR('dim_date'[calendar_date]))
+
+// K55 | Time Intelligence | Schema-grounded
+// Calendar-year cumulative measure through last visible date. Use validated date-only active relationship; YTD totals are not additive.
+Work Orders YTD =
+TOTALYTD([Total Work Orders], 'dim_date'[calendar_date])
+
+// K56 | Time Intelligence | Schema-grounded
+// Same selected calendar dates shifted one year. Mark date table; compare like-for-like partial years.
+Labor Cost Previous Year =
+CALCULATE([Total Labor Cost], SAMEPERIODLASTYEAR('dim_date'[calendar_date]))
+
+// K58 | Time Intelligence | Schema-grounded
+// Calendar-year cumulative measure through last visible date. Use validated date-only active relationship; YTD totals are not additive.
+Labor Cost YTD =
+TOTALYTD([Total Labor Cost], 'dim_date'[calendar_date])
+
+// K59 | Time Intelligence | Schema-grounded
+// Labor cost for trailing twelve months ending at selected date. Use chronological Year-Month axis, not month name alone.
+Rolling 12 Month Labor Cost =
+VAR EndDate = MAX('dim_date'[calendar_date])
+RETURN CALCULATE([Total Labor Cost], DATESINPERIOD('dim_date'[calendar_date], EndDate, -12, MONTH))
+
+// K60 | Quality | Schema-grounded
+// Work orders with ambiguous asset resolution. 400 in full Gold snapshot.
+Ambiguous Asset Work Orders =
+CALCULATE([Total Work Orders], KEEPFILTERS('fact_workorders'[asset_reference_ambiguous] = TRUE()))
+
+// K61 | Quality | Schema-grounded
+// Labor bookings with unmatched work-order reference. 13,078 full Gold rows.
+Unmatched Labor Records =
+CALCULATE([Total Labor Records], KEEPFILTERS('fact_labor'[workorder_match_status] = "UNMATCHED"))
+
+// K62 | Quality | Schema-grounded
+// Detail rows without matched transaction parent. 1,391 full Gold rows.
+Unmatched Transaction Details =
+CALCULATE([Total Material Records], KEEPFILTERS('fact_transaction_details'[transaction_match_status] = "UNMATCHED"))
+
+// K63 | Quality | Schema-grounded
+// Detail rows without a work-order reference. 1,492,783 full Gold rows; not automatically an error.
+Missing Work Order Detail References =
+CALCULATE([Total Material Records], KEEPFILTERS('fact_transaction_details'[workorder_match_status] = "MISSING_REFERENCE"))
+
+// K07 | Assets | Schema-grounded
+// In-service share of the selected asset inventory. Depends on mapped status.
+In-Service Asset % =
+DIVIDE([In-Service Assets], [Total Assets])
+
+// K11 | Work Orders | Schema-grounded
+// Completed share of work orders. 
+Work Order Completion Rate =
+DIVIDE([Total Completed Work Orders], [Total Work Orders])
+
+// K15 | Work Orders | Schema-grounded
+// Immediate attention share of selected orders. 
+Immediate Attention % =
+DIVIDE([Immediate Attention Work Orders], [Total Work Orders])
+
+// K18 | Work Orders | Schema-grounded
+// Corrective share of all selected orders. 
+Corrective Maintenance % =
+DIVIDE([Corrective Maintenance Work Orders], [Total Work Orders])
+
+// K19 | Work Orders | Schema-grounded
+// Preventive share of all selected orders. 
+Preventive Maintenance % =
+DIVIDE([Preventive Maintenance Work Orders], [Total Work Orders])
+
+// K20 | Work Orders | Schema-grounded
+// Currently incomplete orders with a due date before selected end date. Selected date scope applies; not historical as-of backlog. Excludes missing due dates.
+Overdue Incomplete Work Orders =
+VAR Cutoff = MAX('dim_date'[calendar_date]) + 1
+RETURN CALCULATE([Total Incomplete Work Orders], KEEPFILTERS(NOT ISBLANK('fact_workorders'[due_at])), KEEPFILTERS('fact_workorders'[due_at] < Cutoff))
+
+// K30 | Labor | Schema-grounded
+// Overtime hours share of total hours. 
+Overtime Hours % =
+DIVIDE([Overtime Labor Hours], [Total Labor Hours])
+
+// K31 | Labor | Schema-grounded
+// Overtime cost share of total cost. 
+Overtime Cost % =
+DIVIDE([Overtime Labor Cost], [Total Labor Cost])
+
+// K34 | Labor | Relationship review
+// Matched labor cost filtered by selected work-order priority. Use work-order priority as visual axis; compare to total matched labor cost.
+Total Labor Cost by Priority =
+[Labor Cost by Work Order]
+
+// K41 | Transactions | Schema-grounded
+// Approved share of selected transaction headers. 
+Transaction Approval Rate =
+DIVIDE([Approved Transactions], [Total Transactions])
+
+// K42 | Transactions | Schema-grounded
+// Cancelled share of selected transaction headers. 
+Transaction Cancellation Rate =
+DIVIDE([Cancelled Transactions], [Total Transactions])
+
+// K50 | Materials | Relationship review
+// Material issue value for selected matched work orders. Requires mapped issue types; verify date context and sign.
+Material Issue Value by Work Order =
+CALCULATE([Material Issue Value], KEEPFILTERS('fact_transaction_details'[workorder_match_status] = "MATCHED"), TREATAS(VALUES('fact_workorders'[workorder_code]), 'fact_transaction_details'[workorder_code]))
+
+// K54 | Time Intelligence | Schema-grounded
+// Change relative to corresponding prior-year period. Blank if prior-year denominator is zero.
+Work Orders YoY % =
+DIVIDE([Total Work Orders] - [Work Orders Previous Year], [Work Orders Previous Year])
+
+// K57 | Time Intelligence | Schema-grounded
+// Change relative to corresponding prior-year period. Blank if prior-year denominator is zero.
+Labor Cost YoY % =
+DIVIDE([Total Labor Cost] - [Labor Cost Previous Year], [Labor Cost Previous Year])
+
+// K51 | Materials | Relationship review
+// Matched labor cost plus signed material issue value. Only a proposed estimate; confirm issue sign, currencies and business accounting before use.
+Estimated Maintenance Cost =
+[Labor Cost by Work Order] + [Material Issue Value by Work Order]
+
+// K52 | Work Orders | Relationship review
+// Estimated maintenance cost divided by selected work-order count. Depends on cost assumptions and matched rows.
+Average Maintenance Cost per Work Order =
+DIVIDE([Estimated Maintenance Cost], [Total Work Orders])
