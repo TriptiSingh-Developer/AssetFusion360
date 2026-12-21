@@ -1,0 +1,118 @@
+relationship b39a4170-1eb7-4d63-a4f9-e41ed10bb93d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim Asset'.'Commissioned At'
+	toColumn: LocalDateTable_93ce5c94-fca4-43f8-8369-9a9187bbf633.Date
+
+relationship 37f2ba57-9e36-4f27-b611-92c8cc94690e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Transaction Details'.detail_updated_at
+	toColumn: LocalDateTable_33a93fbe-d71b-4898-ba86-5c159bfc9171.Date
+
+relationship a8b5035f-0b59-4a1a-809f-2b8bd1920886
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Transactions'.'Created At'
+	toColumn: LocalDateTable_600e364e-52f6-4f14-9c67-9c4207755e4d.Date
+
+relationship 86a64411-4b8e-4b44-9d1d-0cc302c769f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Transactions'.updated_at
+	toColumn: LocalDateTable_169c849e-da9b-4fe5-8dd7-387ef24e5d86.Date
+
+relationship 5d135c56-41ab-4f15-b0f3-987fb234c1c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.reported_at
+	toColumn: LocalDateTable_d09f8169-5505-4cf1-9e3e-6a8bad01771d.Date
+
+relationship 92fb6355-950f-451c-bc27-167ae6b87bb0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.started_at
+	toColumn: LocalDateTable_9645da22-6a7b-402e-adc6-9be9d783c4b1.Date
+
+relationship f08ac818-9c87-4dc8-8df2-b2c902a08f9f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.'Due At'
+	toColumn: LocalDateTable_fa4cfdf6-0590-4424-bef8-d60964d7294b.Date
+
+relationship c6fb1aa5-809a-4f5a-86d7-b73c9f63721a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.completed_at
+	toColumn: LocalDateTable_2831b374-ff7d-4026-8ac1-aa8aa5836c56.Date
+
+relationship 9330bc0c-c39f-4400-8992-e4b42607965b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.created_at
+	toColumn: LocalDateTable_3d5593b7-4abc-44bf-8671-ab9bdad59c8e.Date
+
+relationship 07bfb6fa-dbff-44c5-9949-3c2dc4c81e48
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Workorders'.updated_at
+	toColumn: LocalDateTable_7ad5c1b8-870d-4b1b-a2be-2d993fe6a639.Date
+
+relationship AutoDetected_72bc0d2b-1dfd-4697-861f-c64be96e9326
+	fromColumn: 'Fact Transaction Details'.'Detail Type'
+	toColumn: 'Dim Detail Type'.'Detail Type'
+
+relationship AutoDetected_bc4285b8-bb1d-4ca4-8477-37b651f35c12
+	fromColumn: 'Fact Transaction Details'.'Part Code'
+	toColumn: 'Dim Part'.part_code
+
+relationship AutoDetected_458eda2d-210e-42ed-aea4-d25332be0bec
+	fromColumn: 'Fact Transactions'.'Transaction Status'
+	toColumn: 'Dim Transaction Status'.'Transaction Status'
+
+relationship AutoDetected_a04299a5-7339-4ffb-9876-be22a4535840
+	fromColumn: 'Fact Transactions'.'Transaction Type'
+	toColumn: 'Dim Transaction Type'.'Transaction Type'
+
+relationship AutoDetected_d39df267-2cf2-4299-9192-ea7649fc70c6
+	fromColumn: 'Fact Workorders'.'Workorder Priority'
+	toColumn: 'Dim Workorder Priority'.'Workorder Priority'
+
+relationship AutoDetected_84ace6cb-b37a-49a0-ad75-d5f47b55b86c
+	fromColumn: 'Fact Workorders'.'Workorder Type'
+	toColumn: 'Dim Workorder Type'.'Workorder Type'
+
+relationship 0131ae23-416b-aa4e-36dd-7e18752d130d
+	fromColumn: 'Fact Workorders'.resolved_asset_identity
+	toColumn: 'Dim Asset'.'Asset Identity'
+
+relationship 76be6466-4668-54b0-3443-f249be47e406
+	fromColumn: 'Fact Labor'.'Labor Date'
+	toColumn: 'Dim Date'.'Calendar Date'
+
+relationship 3efd8b4e-2b8c-4d9b-ac3d-93e0d96813f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Transaction Details'.detail_created_at
+	toColumn: LocalDateTable_e67a446d-f43b-4ac6-ad1d-0af259f10f39.Date
+
+relationship f96d0032-f642-493c-a7f7-244572161361
+	fromColumn: 'Fact Workorders'.'Workorder Date'
+	toColumn: 'Dim Date'.'Calendar Date'
+
+relationship 53208ace-cb12-3d5d-3be3-6e1130db0421
+	fromColumn: 'Fact Transactions'.'Transaction Date'
+	toColumn: 'Dim Date'.'Calendar Date'
+
+relationship 5445cd90-0956-7147-7be3-5aeb2e708a8b
+	fromColumn: 'Fact Transaction Details'.'Detail Date'
+	toColumn: 'Dim Date'.'Calendar Date'
+
+relationship AutoDetected_f98d28a8-cabf-4cfe-b58c-0db2c33418ab
+	fromColumn: 'Dim Asset'.asset_code
+	toColumn: bridge_asset_code.asset_code
+
+relationship AutoDetected_b8282f27-9f95-4393-b328-cf55f69c8def
+	isActive: false
+	fromColumn: 'Fact Workorders'.'Asset Code'
+	toColumn: bridge_asset_code.asset_code
+
+relationship ef0e5910-31ae-3aca-c6ff-bcbc25d75c33
+	isActive: false
+	fromColumn: 'Fact Transaction Details'.transaction_code
+	toColumn: 'Fact Transactions'.transaction_code
+
+relationship 30c7f0a1-565c-7eec-96ee-7e84367cb43a
+	isActive: false
+	fromColumn: 'Fact Transaction Details'.workorder_code
+	toColumn: 'Fact Workorders'.'Workorder Code'
+

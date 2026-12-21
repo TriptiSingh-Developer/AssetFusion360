@@ -1,0 +1,98 @@
+table bridge_asset_code
+	isHidden
+	lineageTag: 38bc90b5-7ccf-4581-809f-97a76cd82774
+
+	column asset_code
+		dataType: string
+		isHidden
+		lineageTag: c13e058c-d75e-4066-a4d8-6ca879949695
+		summarizeBy: none
+		sourceColumn: asset_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_match_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c396376-641f-4c0a-8cc4-b709684eba35
+		summarizeBy: none
+		sourceColumn: asset_match_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_asset_identity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f0317dd-0300-4651-89ad-0c6a199f84ab
+		summarizeBy: none
+		sourceColumn: resolved_asset_identity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column candidate_asset_identities
+		dataType: string
+		isHidden
+		lineageTag: d5ca2a81-5a44-44c3-9652-cb9a6bf97b14
+		summarizeBy: none
+		sourceColumn: candidate_asset_identities
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution_status
+		dataType: string
+		isHidden
+		lineageTag: b3354838-e641-4be4-9439-ddf5176a116e
+		summarizeBy: none
+		sourceColumn: resolution_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_ambiguous
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3911ff43-0a80-40e3-be9f-14f0e3652950
+		summarizeBy: none
+		sourceColumn: is_ambiguous
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_placeholder
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55890e35-95e2-456d-82b5-d47a1e438eb1
+		summarizeBy: none
+		sourceColumn: is_placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_asset_code = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    workspace_Database = Source{[Name="workspace",Kind="Database"]}[Data],
+				    assetfusion360_Schema = workspace_Database{[Name="assetfusion360",Kind="Schema"]}[Data],
+				    bridge_asset_code_Table = assetfusion360_Schema{[Name="bridge_asset_code",Kind="Table"]}[Data]
+				in
+				    bridge_asset_code_Table
+
+	changedProperty = IsHidden
+

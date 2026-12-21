@@ -1,0 +1,82 @@
+table 'Dim Workorder Priority'
+	lineageTag: c37662a7-6f12-4deb-a485-7fa57e4224b3
+
+	column workorder_priority_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec989f23-c1b5-4289-a861-ea2bea97df7b
+		summarizeBy: none
+		sourceColumn: workorder_priority_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Priority'
+		dataType: string
+		lineageTag: d1c6aaa7-25db-4f65-a333-73f234e78db5
+		summarizeBy: none
+		sourceColumn: Workorder Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_priority
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d7f950ba-0adb-4d17-9ffe-a8e94b2da350
+		summarizeBy: none
+		sourceColumn: is_missing_priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_workorder_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4213939f-16fc-4dea-84f9-a392f215d4db
+		summarizeBy: none
+		sourceColumn: source_workorder_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Priority Name'
+		dataType: string
+		lineageTag: d2d46e8b-99e4-4912-b19e-5437829a6f2a
+		summarizeBy: none
+		sourceColumn: Workorder Priority Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Workorder Priority' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_workorder_priority_assetfusion360_workspace_Table = Source{[Item="dim_workorder_priority",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_workorder_priority_assetfusion360_workspace_Table, "workorder_priority_name", each if List.Contains(
+				    {null, "", "<MISSING_PRIORITY>", "*"},
+				    [workorder_priority]
+				) then "Not Specified"
+				else if List.Contains({"01-LOW", "1-LOW"}, [workorder_priority]) then "Low"
+				else if List.Contains({"02-MED", "2-MED"}, [workorder_priority]) then "Medium"
+				else if List.Contains({"03-HIGH", "3-HIGH"}, [workorder_priority]) then "High"
+				else if [workorder_priority] = "4-URG" then "Urgent"
+				else if [workorder_priority] = "04-IAII" then "Immediate Attention - Priority II"
+				else if [workorder_priority] = "05-IAI" then "Immediate Attention - Priority I"
+				else [workorder_priority]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"workorder_priority", "Workorder Priority"}, {"workorder_priority_name", "Workorder Priority Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim Asset","Dim Date","Dim Detail Type","Dim Part","Dim Transaction Status","Dim Transaction Type","Dim Workorder Priority","Dim Workorder Type","Fact Labor","Fact Transaction Details","Fact Transactions","Fact Workorders","All Measures","bridge_asset_code"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim Asset'
+ref table DateTableTemplate_3e059a4e-08cd-46c3-897b-7763a8d4d94b
+ref table LocalDateTable_93ce5c94-fca4-43f8-8369-9a9187bbf633
+ref table 'Dim Date'
+ref table 'Dim Detail Type'
+ref table 'Dim Part'
+ref table 'Dim Transaction Status'
+ref table 'Dim Transaction Type'
+ref table 'Dim Workorder Priority'
+ref table 'Dim Workorder Type'
+ref table 'Fact Labor'
+ref table 'Fact Transaction Details'
+ref table LocalDateTable_33a93fbe-d71b-4898-ba86-5c159bfc9171
+ref table 'Fact Transactions'
+ref table LocalDateTable_600e364e-52f6-4f14-9c67-9c4207755e4d
+ref table LocalDateTable_169c849e-da9b-4fe5-8dd7-387ef24e5d86
+ref table 'Fact Workorders'
+ref table LocalDateTable_d09f8169-5505-4cf1-9e3e-6a8bad01771d
+ref table LocalDateTable_9645da22-6a7b-402e-adc6-9be9d783c4b1
+ref table LocalDateTable_fa4cfdf6-0590-4424-bef8-d60964d7294b
+ref table LocalDateTable_2831b374-ff7d-4026-8ac1-aa8aa5836c56
+ref table LocalDateTable_3d5593b7-4abc-44bf-8671-ab9bdad59c8e
+ref table LocalDateTable_7ad5c1b8-870d-4b1b-a2be-2d993fe6a639
+ref table LocalDateTable_e67a446d-f43b-4ac6-ad1d-0af259f10f39
+ref table 'All Measures'
+ref table bridge_asset_code
+
+ref cultureInfo en-US
+

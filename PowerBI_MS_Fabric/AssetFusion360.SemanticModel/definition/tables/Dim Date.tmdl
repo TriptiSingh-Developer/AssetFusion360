@@ -1,0 +1,127 @@
+table 'Dim Date'
+	lineageTag: afaff7c0-5383-44f8-abf0-4799cdd45da3
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 95b61bb2-0406-4b63-9f5a-c2781144e2b8
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Date'
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 111c7c83-67d1-411e-a0c4-759be44ba3ff
+		summarizeBy: none
+		sourceColumn: Calendar Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e19d64f-6777-446f-b1a5-7b7cacc67552
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dc77a40-1b5d-4290-86f2-1cd73e6f3617
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 4571a91f-a5e0-48aa-bf0d-a4fb4906058a
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: c37ee6c0-ce1d-4c70-b508-d1a42497fd08
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 08bda69e-301a-4910-b72d-b61882c04b25
+		summarizeBy: none
+		sourceColumn: Year Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaeb9624-4f9a-4b36-bc5b-207ea93a475b
+		summarizeBy: sum
+		sourceColumn: Day Of Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: b1ee32e2-2898-447e-8836-691cca4db476
+		summarizeBy: sum
+		sourceColumn: Day Of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 56db3def-0c47-4560-ba55-3416507a52b3
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Iso Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 964ddfc3-417c-4375-b821-a18e3287e028
+		summarizeBy: sum
+		sourceColumn: Iso Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9fafcba-1b0e-4f25-bfac-c7bf9f2c7904
+		summarizeBy: none
+		sourceColumn: Is Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Date' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_date_assetfusion360_workspace_Table = Source{[Item="dim_date",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_date_assetfusion360_workspace_Table,{{"calendar_date", "Calendar Date"}, {"day_name", "Day Name"}, {"day_of_month", "Day Of Month"}, {"year_month", "Year Month"}, {"year", "Year"}, {"quarter", "Quarter"}, {"month_name", "Month Name"}, {"month", "Month"}, {"iso_week", "Iso Week"}, {"is_weekend", "Is Weekend"}, {"day_of_week", "Day Of Week"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+

@@ -1,0 +1,308 @@
+table 'Fact Workorders'
+	lineageTag: d06ffd41-fffb-49a4-9d5a-c56ffb93d384
+
+	column 'Workorder Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 102f1d15-07eb-4b07-ba36-a0dcc5975816
+		summarizeBy: sum
+		sourceColumn: Workorder Identity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Code'
+		dataType: string
+		lineageTag: 66bc59f4-bd70-4feb-b148-768b40f77397
+		summarizeBy: none
+		sourceColumn: Workorder Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Code'
+		dataType: string
+		lineageTag: 2bae7cc8-9ed1-498e-8b07-6b3472009dd7
+		summarizeBy: none
+		sourceColumn: Asset Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_asset_identity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d651c763-ceaf-46ce-b2d7-d8c35b2b7260
+		summarizeBy: none
+		sourceColumn: resolved_asset_identity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_resolution_status
+		dataType: string
+		isHidden
+		lineageTag: 5c057602-bd0b-483f-80d5-951f703ad236
+		summarizeBy: none
+		sourceColumn: asset_resolution_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_reference_ambiguous
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f94bac0-3a06-4743-b9a1-f08ad0782281
+		summarizeBy: none
+		sourceColumn: asset_reference_ambiguous
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_code_placeholder
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 36458e7c-12d6-42f1-927c-e7518271c6d8
+		summarizeBy: none
+		sourceColumn: asset_code_placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Type'
+		dataType: string
+		lineageTag: 4192049d-7e37-4f57-8474-5c39828ad48b
+		summarizeBy: none
+		sourceColumn: Workorder Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Description'
+		dataType: string
+		lineageTag: 044922f6-31e2-4ba8-9695-d86f916ef598
+		summarizeBy: none
+		sourceColumn: Workorder Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Priority'
+		dataType: string
+		isHidden
+		lineageTag: 540701eb-2770-4894-93ec-7e9961627cd7
+		summarizeBy: none
+		sourceColumn: Workorder Priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Class'
+		dataType: string
+		lineageTag: 5adf1fce-6c9e-495e-af2d-b5e32f79a977
+		summarizeBy: none
+		sourceColumn: Workorder Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_type
+		dataType: string
+		isHidden
+		lineageTag: cb6721c1-6b44-4df7-a7da-d9eab090e52c
+		summarizeBy: none
+		sourceColumn: job_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 27f63979-f9e2-4c03-a0e4-b97a400d81bc
+		summarizeBy: none
+		sourceColumn: Workorder Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4f4409ad-bc34-46df-8cb2-67ae28fc3e2e
+		summarizeBy: none
+		sourceColumn: reported_at
+
+		variation Variation
+			isDefault
+			relationship: 5d135c56-41ab-4f15-b0f3-987fb234c1c9
+			defaultHierarchy: LocalDateTable_d09f8169-5505-4cf1-9e3e-6a8bad01771d.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e20a7be0-055f-4481-ae8e-dfee9ece6a17
+		summarizeBy: none
+		sourceColumn: started_at
+
+		variation Variation
+			isDefault
+			relationship: 92fb6355-950f-451c-bc27-167ae6b87bb0
+			defaultHierarchy: LocalDateTable_9645da22-6a7b-402e-adc6-9be9d783c4b1.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 06181b7e-f092-4c8a-823a-06f5c4bcc03a
+		summarizeBy: none
+		sourceColumn: Due At
+
+		variation Variation
+			isDefault
+			relationship: f08ac818-9c87-4dc8-8df2-b2c902a08f9f
+			defaultHierarchy: LocalDateTable_fa4cfdf6-0590-4424-bef8-d60964d7294b.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 5039ae80-f5ab-4890-93cb-7418f1ccb16f
+		summarizeBy: none
+		sourceColumn: completed_at
+
+		variation Variation
+			isDefault
+			relationship: c6fb1aa5-809a-4f5a-86d7-b73c9f63721a
+			defaultHierarchy: LocalDateTable_2831b374-ff7d-4026-8ac1-aa8aa5836c56.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: fe9fdb84-a3ab-4bbe-96a7-42b6be12b63b
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 9330bc0c-c39f-4400-8992-e4b42607965b
+			defaultHierarchy: LocalDateTable_3d5593b7-4abc-44bf-8671-ab9bdad59c8e.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 63a83542-c211-4b61-9c0f-0e5e250e07b8
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: 07bfb6fa-dbff-44c5-9949-3c2dc4c81e48
+			defaultHierarchy: LocalDateTable_7ad5c1b8-870d-4b1b-a2be-2d993fe6a639.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration
+		dataType: double
+		lineageTag: d253ea12-ed1f-4158-a825-47a1598d26ea
+		summarizeBy: sum
+		sourceColumn: Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column update_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bbf4729d-6227-4899-aeaf-f355f08d7069
+		summarizeBy: sum
+		sourceColumn: update_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Silver Dq Issue'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 728d5e13-26a1-46ba-bbe4-b132fb9dad92
+		summarizeBy: none
+		sourceColumn: Silver Dq Issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 45fd1597-66a2-4ac6-ac82-f49f711c3c15
+		summarizeBy: none
+		sourceColumn: source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Type Name'
+		dataType: string
+		lineageTag: 00aab561-05a3-4893-bafb-de5614569111
+		summarizeBy: none
+		sourceColumn: Job Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Workorders' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    fact_workorders_assetfusion360_workspace_Table = Source{[Item="fact_workorders",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(fact_workorders_assetfusion360_workspace_Table, "job_type_name", each if [job_type] = null or [job_type] = "" then "Not Specified"
+				else if [job_type] = "CM" then "Corrective Maintenance"
+				else if [job_type] = "ADHC" then "Ad Hoc Maintenance"
+				else if [job_type] = "SCHD" then "Scheduled Maintenance"
+				else if [job_type] = "BRKD" then "Breakdown Maintenance"
+				else if [job_type] = "INSP" then "Inspection"
+				else [job_type]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"asset_code", "Asset Code"}, {"due_at", "Due At"}, {"duration", "Duration"}, {"job_type_name", "Job Type Name"}, {"silver_dq_issue", "Silver Dq Issue"}, {"workorder_class", "Workorder Class"}, {"workorder_date", "Workorder Date"}, {"workorder_description", "Workorder Description"}, {"workorder_type", "Workorder Type"}, {"workorder_identity", "Workorder Identity"}, {"workorder_priority", "Workorder Priority"}, {"workorder_code", "Workorder Code"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

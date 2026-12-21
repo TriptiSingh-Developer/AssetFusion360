@@ -1,0 +1,351 @@
+table 'Fact Transaction Details'
+	lineageTag: 98cb498b-1af0-4589-9226-90362be99cb0
+
+	column detail_identity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4ef9e98-6c9b-4079-9309-984a0096ae1a
+		summarizeBy: sum
+		sourceColumn: detail_identity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_code
+		dataType: string
+		isHidden
+		lineageTag: ca017ce1-8716-4ac7-a453-506ed283da68
+		summarizeBy: none
+		sourceColumn: transaction_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_identity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8bf4171-3b61-4496-a46c-4f84ec35182a
+		summarizeBy: sum
+		sourceColumn: transaction_identity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_match_status
+		dataType: string
+		isHidden
+		lineageTag: 48a99d2f-4b61-4a73-aada-0229d4104b9b
+		summarizeBy: none
+		sourceColumn: transaction_match_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column workorder_code
+		dataType: string
+		isHidden
+		lineageTag: bfdbc063-0522-4768-8510-95b88dfb3bfb
+		summarizeBy: none
+		sourceColumn: workorder_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: e6e31fe8-d6c4-4be1-9322-071879e219a9
+		summarizeBy: sum
+		sourceColumn: Workorder Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Match Status'
+		dataType: string
+		lineageTag: 21ad3bed-0475-4374-946a-63796bb6da6a
+		summarizeBy: none
+		sourceColumn: Workorder Match Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_line
+		dataType: string
+		isHidden
+		lineageTag: 435fa9e4-7de5-427a-bbd0-495b1822de71
+		summarizeBy: none
+		sourceColumn: transaction_line
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Type'
+		dataType: string
+		lineageTag: a2a49f1b-fbc9-4da9-93e2-9554c0685e53
+		summarizeBy: none
+		sourceColumn: Detail Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Code'
+		dataType: string
+		isHidden
+		lineageTag: 96a8cdc6-4778-4585-986a-ae190d3f4144
+		summarizeBy: none
+		sourceColumn: Activity Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_description
+		dataType: string
+		isHidden
+		lineageTag: 859ece86-f425-4e7d-8b20-615370d1555f
+		summarizeBy: none
+		sourceColumn: detail_description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 14442896-ff7c-4c5c-bb70-106a797a4c18
+		summarizeBy: none
+		sourceColumn: Detail Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_created_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 3ffe31ff-5076-40ee-8253-fff2d7d59f9e
+		summarizeBy: none
+		sourceColumn: detail_created_at
+
+		variation Variation
+			isDefault
+			relationship: 3efd8b4e-2b8c-4d9b-ac3d-93e0d96813f2
+			defaultHierarchy: LocalDateTable_e67a446d-f43b-4ac6-ad1d-0af259f10f39.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_updated_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 7fa29f10-c886-4aee-9d37-1359338d1e9c
+		summarizeBy: none
+		sourceColumn: detail_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 37f2ba57-9e36-4f27-b611-92c8cc94690e
+			defaultHierarchy: LocalDateTable_33a93fbe-d71b-4898-ba86-5c159bfc9171.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Code'
+		dataType: string
+		lineageTag: bdf832e0-0b9a-45e6-b14a-b5a5d884bc5c
+		summarizeBy: none
+		sourceColumn: Part Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fdc4f37-df24-4162-a40d-679b19909988
+		summarizeBy: sum
+		sourceColumn: Part Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Description'
+		dataType: string
+		lineageTag: 89c07bd2-1b95-4006-8348-3ba4e124ac0e
+		summarizeBy: none
+		sourceColumn: Part Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Class'
+		dataType: string
+		lineageTag: 48e2460f-1b65-4c44-bdd3-b84f586be2b1
+		summarizeBy: none
+		sourceColumn: Part Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_uom
+		dataType: string
+		isHidden
+		lineageTag: 053df931-eced-40b5-ad52-0af06cc7ba29
+		summarizeBy: none
+		sourceColumn: part_uom
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_code
+		dataType: string
+		isHidden
+		lineageTag: 3228367e-8bb5-4c09-a9fe-19eca9b60e65
+		summarizeBy: none
+		sourceColumn: store_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin_code
+		dataType: string
+		isHidden
+		lineageTag: e499e8a7-c8a6-4d14-8607-51ff0d029c07
+		summarizeBy: none
+		sourceColumn: bin_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		formatString: 0.00
+		lineageTag: c16dbbf2-a1c5-41e5-96aa-b7c4b83c9738
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d0a0119d-591c-4ae2-8476-a14dd0a9d305
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Price'
+		dataType: double
+		lineageTag: c07310f1-46f8-4191-8b72-50dc42816d7b
+		summarizeBy: sum
+		sourceColumn: Average Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column negative_quantity_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d0ddbb7c-b809-4f31-ac52-4774f004910f
+		summarizeBy: none
+		sourceColumn: negative_quantity_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_price_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fd0e709c-6d70-4f85-856a-8d4589d3f928
+		summarizeBy: none
+		sourceColumn: negative_price_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_quantity_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6d2b5070-35b2-4132-9f40-48dd600b6e8a
+		summarizeBy: none
+		sourceColumn: zero_quantity_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_price_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b161eaad-c43d-4bfe-b919-5fb35bccb65d
+		summarizeBy: none
+		sourceColumn: zero_price_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column silver_dq_issue
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5c40bc5f-6abb-4edc-ba6b-8d769acee489
+		summarizeBy: none
+		sourceColumn: silver_dq_issue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 0d8d58c3-db84-4cc5-98ec-5850f688a427
+		summarizeBy: none
+		sourceColumn: source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_batch
+		dataType: string
+		isHidden
+		lineageTag: b74e4b83-acfe-4a94-a400-75d2315c0b0b
+		summarizeBy: none
+		sourceColumn: source_batch
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Transaction Details' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    fact_transaction_details_assetfusion360_workspace_Table = Source{[Item="fact_transaction_details",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(fact_transaction_details_assetfusion360_workspace_Table,{{"activity_code", "Activity Code"}, {"average_price", "Average Price"}, {"workorder_identity", "Workorder Identity"}, {"workorder_match_status", "Workorder Match Status"}, {"unit_price", "Unit Price"}, {"part_class", "Part Class"}, {"part_code", "Part Code"}, {"part_description", "Part Description"}, {"detail_type", "Detail Type"}, {"detail_date", "Detail Date"}, {"quantity", "Quantity"}, {"part_identity", "Part Identity"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

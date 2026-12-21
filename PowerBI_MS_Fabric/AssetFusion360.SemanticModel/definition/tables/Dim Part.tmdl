@@ -1,0 +1,133 @@
+table 'Dim Part'
+	lineageTag: 7075d719-dfb1-478f-bfb6-6d96afce1308
+
+	column part_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a25798b-71d4-4aa1-bebd-fec96f2c5701
+		summarizeBy: none
+		sourceColumn: part_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_code
+		dataType: string
+		isHidden
+		lineageTag: 4949f706-c64e-4bb4-b949-ecb2d626dc1c
+		summarizeBy: none
+		sourceColumn: part_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: a3dbb4d4-94d9-4e24-ad40-27e1aad9186b
+		summarizeBy: none
+		sourceColumn: Part Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Description'
+		dataType: string
+		lineageTag: 9268afe6-958e-44c6-a424-16c37b1c880d
+		summarizeBy: none
+		sourceColumn: Part Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Class'
+		dataType: string
+		lineageTag: 0aee2e72-24b2-48f5-bb82-69409ea6c092
+		summarizeBy: none
+		sourceColumn: Part Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Uom'
+		dataType: string
+		lineageTag: 12955132-c1e0-4bc3-acaa-c5de92e32530
+		summarizeBy: none
+		sourceColumn: Part Uom
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_part
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d9eab64f-5370-4ac2-94de-dcb0d2c44507
+		summarizeBy: none
+		sourceColumn: is_missing_part
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_detail_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70a1b3b9-a5e7-48e4-bb12-928ba5042751
+		summarizeBy: none
+		sourceColumn: source_detail_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Uom Name'
+		dataType: string
+		lineageTag: 36ec2320-657f-4eac-a079-b7f2b3a9ed55
+		summarizeBy: none
+		sourceColumn: Part Uom Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Part' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_part_assetfusion360_workspace_Table = Source{[Item="dim_part",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_part_assetfusion360_workspace_Table, "part_uom_name", each if [part_uom] = null or [part_uom] = "" then "Not Specified"
+				else if [part_uom] = "BAG" then "Bag"
+				else if [part_uom] = "BNDL" then "Bundle"
+				else if [part_uom] = "BOX" then "Box"
+				else if [part_uom] = "CAN" then "Can"
+				else if [part_uom] = "CASE" then "Case"
+				else if [part_uom] = "DOZ" then "Dozen"
+				else if [part_uom] = "EA" then "Each"
+				else if [part_uom] = "FT" then "Foot"
+				else if [part_uom] = "GAL" then "Gallon"
+				else if [part_uom] = "KIT" then "Kit"
+				else if [part_uom] = "LB" then "Pound"
+				else if [part_uom] = "OZ" then "Ounce"
+				else if [part_uom] = "PAIR" then "Pair"
+				else if [part_uom] = "PKG" then "Package"
+				else if [part_uom] = "PT" then "Pint"
+				else if [part_uom] = "QT" then "Quart"
+				else if [part_uom] = "REAM" then "Ream"
+				else if [part_uom] = "ROLL" then "Roll"
+				else if [part_uom] = "SET" then "Set"
+				else if [part_uom] = "SHT" then "Sheet"
+				else if [part_uom] = "SLV" then "Sleeve"
+				else if [part_uom] = "SQFT" then "Square Foot"
+				else if [part_uom] = "TON" then "Ton"
+				else if [part_uom] = "YARD" then "Yard"
+				else [part_uom]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"part_class", "Part Class"}, {"part_description", "Part Description"}, {"part_identity", "Part Identity"}, {"part_uom", "Part Uom"}, {"part_uom_name", "Part Uom Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,78 @@
+table 'Dim Transaction Type'
+	lineageTag: da000176-8958-469d-91a6-9658b2755275
+
+	column transaction_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff26c74f-296b-4a7e-b931-a6c7224a638c
+		summarizeBy: none
+		sourceColumn: transaction_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 1cb0010f-0d98-4b34-a934-34c8ce7ad41b
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_type
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b2826584-17f2-4cd1-86c2-c5e62b997ed6
+		summarizeBy: none
+		sourceColumn: is_missing_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_transaction_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fd19c6a-78a6-4c5a-9560-e9b1e1a7c24e
+		summarizeBy: none
+		sourceColumn: source_transaction_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type Name'
+		dataType: string
+		lineageTag: 955a2a1a-2001-4cbe-8052-79a4633b2516
+		summarizeBy: none
+		sourceColumn: Transaction Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Transaction Type' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_transaction_type_assetfusion360_workspace_Table = Source{[Item="dim_transaction_type",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_transaction_type_assetfusion360_workspace_Table, "transaction_type_name", each if [transaction_type] = null or [transaction_type] = "" then "Not Specified"
+				else if [transaction_type] = "CORR" then "Inventory Correction"
+				else if [transaction_type] = "I" then "Material Issue"
+				else if [transaction_type] = "MISC" then "Miscellaneous Transaction"
+				else if [transaction_type] = "RECV" then "Material Receipt"
+				else if [transaction_type] = "STTK" then "Stock Taking"
+				else [transaction_type]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"transaction_type", "Transaction Type"}, {"transaction_type_name", "Transaction Type Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

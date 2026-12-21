@@ -1,0 +1,885 @@
+table 'All Measures'
+	lineageTag: 4f4b29ba-2a92-452d-a23e-5d7825a43147
+
+	measure 'Total Labor Cost by Priority' =
+			
+			CALCULATE(
+			    SUM('Fact Labor'[Labor Cost]),
+			    KEEPFILTERS(
+			        TREATAS(
+			            VALUES('Fact Workorders'[Workorder Identity]),
+			            'Fact Labor'[Workorder Identity]
+			        )
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Labor Analytics
+		lineageTag: ebac26b7-6c3c-4bcf-8079-6638623d58ca
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Completed Work Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK('Fact Workorders'[Workorder Identity]),
+			    NOT ISBLANK('Fact Workorders'[completed_at])
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 7c5ddd3c-7fd8-48ef-a54d-1945917ad43c
+
+		changedProperty = IsHidden
+
+	measure 'Total Incomplete Work Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK('Fact Workorders'[Workorder Identity]),
+			    ISBLANK('Fact Workorders'[completed_at])
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 5ff3ee99-5de8-432d-8e70-5dd93d9a151b
+
+	measure 'Work Order Completion Rate %' =
+			
+			DIVIDE(
+			    [Total Completed Work Orders],
+			    [Total Work Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order Analytics
+		lineageTag: a0ddc785-6101-4d09-88d0-d883a6d3fee2
+
+	measure 'Total Labor Cost' =
+			
+			SUM('Fact Labor'[Labor Cost])
+		displayFolder: Labor Analytics
+		lineageTag: 0cdd9481-f0fd-4fd7-9c0f-b227566c9248
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Labor Hours' =
+			
+			SUM('Fact Labor'[Labor Hours])
+		displayFolder: Labor Analytics
+		lineageTag: 64499973-aa74-43bd-98e1-398aec10d5cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Labor Records' =
+			
+			COUNTROWS('Fact Labor')
+		formatString: 0
+		displayFolder: Labor Analytics
+		lineageTag: 44407138-7b4b-4c12-968d-dd88c13a0eb6
+
+	measure 'Average Labor Rate' =
+			
+			AVERAGE('Fact Labor'[Labor Rate])
+		displayFolder: Labor Analytics
+		lineageTag: ebafa4a9-90cd-4236-acca-2eeecbbc9660
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Effective Labor Cost per Hour' =
+			
+			DIVIDE(
+			    [Total Labor Cost],
+			    [Total Labor Hours],
+			    0
+			)
+		displayFolder: Labor Analytics
+		lineageTag: 13b842c9-afb8-4a21-9d2b-56138a1ab5b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regular Labor Cost' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    'Fact Labor'[occupation_type] = "N"
+			)
+		displayFolder: Labor Analytics
+		lineageTag: c8fb99e3-e2cf-436c-a8f6-fa5c0b50e3a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overtime Labor Cost' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    'Fact Labor'[occupation_type] = "O"
+			)
+		displayFolder: Labor Analytics
+		lineageTag: 803951fd-5d2a-477d-9c0f-b68c5c6e7f28
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regular Labor Hours' =
+			
+			CALCULATE(
+			    [Total Labor Hours],
+			    'Fact Labor'[occupation_type] = "N"
+			)
+		displayFolder: Labor Analytics
+		lineageTag: 0cbff8b3-c6bd-4614-96e2-e827ab0b1851
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overtime Labor Hours' =
+			
+			CALCULATE(
+			    [Total Labor Hours],
+			    'Fact Labor'[occupation_type] = "O"
+			)
+		displayFolder: Labor Analytics
+		lineageTag: 0c39d25a-bd54-4d05-b4a3-ff107dc39cfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overtime Cost %' =
+			
+			DIVIDE(
+			    [Overtime Labor Cost],
+			    [Total Labor Cost],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Labor Analytics
+		lineageTag: 0b80d036-4a82-4818-b68a-7b596ff87a11
+
+	measure 'Overtime Hours %' =
+			
+			DIVIDE(
+			    [Overtime Labor Hours],
+			    [Total Labor Hours],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Labor Analytics
+		lineageTag: 125de1c1-1ad1-4cb5-8577-47b6c84c4f5c
+
+	measure 'Total Work Orders' =
+			
+			DISTINCTCOUNT('Fact Workorders'[Workorder Identity])
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 987ac77f-ac23-4a11-8543-c44b2905d2cd
+
+	measure 'Corrective Maintenance Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[job_type] = "CM"
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 00b01c74-2a0f-4b85-b903-f6fe19e65c0b
+
+	measure 'Preventive Maintenance Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[Workorder Type] = "PPM"
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 242676e8-a646-4cab-9c6b-a64d80ea89d5
+
+	measure 'Preventive Maintenance %' =
+			
+			DIVIDE(
+			    [Preventive Maintenance Work Orders],
+			    [Total Work Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order Analytics
+		lineageTag: 4775f693-ccd6-4c04-adf1-6d46d0f70ab9
+
+	measure 'Corrective Maintenance %' =
+			
+			DIVIDE(
+			    [Corrective Maintenance Work Orders],
+			    [Total Work Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order Analytics
+		lineageTag: bb8780be-0edc-4c86-a132-a57c98205a21
+
+	measure 'High Priority Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[Workorder Priority]
+			        IN {"03-HIGH", "3-HIGH"}
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 0556b5e7-d96c-4ed8-9da0-e021ca367513
+
+	measure 'Immediate Attention Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[Workorder Priority]
+			        IN {"04-IAII", "05-IAI"}
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: c7207ef5-7ad1-45a9-b687-dbce7087cfb6
+
+	measure 'Urgent Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[Workorder Priority] = "4-URG"
+			)
+		formatString: 0
+		displayFolder: Work Order Analytics
+		lineageTag: 97361c4f-c69b-4c09-963d-8d97e8473dd2
+
+	measure 'Immediate Attention %' =
+			
+			DIVIDE(
+			    [Immediate Attention Work Orders],
+			    [Total Work Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order Analytics
+		lineageTag: 7fd93eae-988f-457e-a125-20ae289ae163
+
+	measure 'Total Transactions' =
+			
+			DISTINCTCOUNT('Fact Transactions'[Transaction Identity])
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: eda900c3-326f-4750-a392-360f5d7c1c7b
+
+	measure 'Approved Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Status] = "A"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: 2ca8eee0-a27a-4f74-acb7-843f3b47929f
+
+	measure 'Cancelled Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Status] = "C"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: a7d64ece-484e-4550-8260-4836ef768589
+
+	measure 'Unfinished Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Status] = "U"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: 0db584a3-2aca-434b-9eed-641cca6a8f8a
+
+	measure 'Transaction Approval Rate' =
+			
+			DIVIDE(
+			    [Approved Transactions],
+			    [Total Transactions],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Transaction Analytics
+		lineageTag: ac119124-0d9d-4bc0-a7a6-ecd9e7f4ea20
+
+	measure 'Transaction Cancellation Rate' =
+			
+			DIVIDE(
+			    [Cancelled Transactions],
+			    [Total Transactions],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Transaction Analytics
+		lineageTag: 30c609ce-44d6-4cca-8b79-e816ac08d06f
+
+	measure 'Material Issue Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Type] = "I"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: d9d07887-1c6d-413d-8eec-7b0dffbe8877
+
+	measure 'Material Receipt Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Type] = "RECV"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: 69989af3-3474-4dd0-a155-34237b5061d0
+
+	measure 'Inventory Correction Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'Fact Transactions'[Transaction Type] = "CORR"
+			)
+		formatString: 0
+		displayFolder: Transaction Analytics
+		lineageTag: e2213194-cd05-4870-9cb0-712b45f6a86f
+
+	measure 'Completed Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    NOT ISBLANK('Fact Workorders'[completed_at])
+			)
+		formatString: 0
+		displayFolder: Operational Efficiency
+		lineageTag: 06b915fa-99b9-4e46-a40d-088f36111763
+
+	measure 'Incomplete Work Orders' =
+			
+			[Total Work Orders] - [Completed Work Orders]
+		formatString: 0
+		displayFolder: Operational Efficiency
+		lineageTag: c7c3450e-ff66-4e15-a9d6-3e0930eb718f
+
+	measure 'Work Order Completion Rate' =
+			
+			DIVIDE(
+			    [Completed Work Orders],
+			    [Total Work Orders],
+			    0
+			)
+		displayFolder: Operational Efficiency
+		lineageTag: 61766975-e291-4d30-b6cb-7c36c5d788e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overdue Incomplete Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    FILTER(
+			        'Fact Workorders',
+			        ISBLANK('Fact Workorders'[completed_at])
+			        && NOT ISBLANK('Fact Workorders'[Due At])
+			        && 'Fact Workorders'[Due At] < TODAY()
+			    )
+			)
+		formatString: 0
+		displayFolder: Operational Efficiency
+		lineageTag: 82ace177-2dbe-40b0-aa03-7984a111b400
+
+	measure 'Average Completion Time Hours' =
+			
+			AVERAGEX(
+			    FILTER(
+			        'Fact Workorders',
+			        NOT ISBLANK('Fact Workorders'[reported_at])
+			        && NOT ISBLANK('Fact Workorders'[completed_at])
+			        && 'Fact Workorders'[completed_at]
+			            >= 'Fact Workorders'[reported_at]
+			    ),
+			    (
+			        'Fact Workorders'[completed_at]
+			        - 'Fact Workorders'[reported_at]
+			    ) * 24
+			)
+		displayFolder: Operational Efficiency
+		lineageTag: 99dbf45f-fdc4-4443-bd12-497e770b5ac8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Response Time Hours' =
+			
+			AVERAGEX(
+			    FILTER(
+			        'Fact Workorders',
+			        NOT ISBLANK('Fact Workorders'[reported_at])
+			        && NOT ISBLANK('Fact Workorders'[started_at])
+			        && 'Fact Workorders'[started_at]
+			            >= 'Fact Workorders'[reported_at]
+			    ),
+			    (
+			        'Fact Workorders'[started_at]
+			        - 'Fact Workorders'[reported_at]
+			    ) * 24
+			)
+		displayFolder: Operational Efficiency
+		lineageTag: f61b4bcd-c529-4f3b-bd87-3a6c4c55d844
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Completed Work Orders' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    FILTER(
+			        'Fact Workorders',
+			        NOT ISBLANK('Fact Workorders'[completed_at])
+			        && NOT ISBLANK('Fact Workorders'[Due At])
+			        && 'Fact Workorders'[completed_at]
+			            <= 'Fact Workorders'[Due At]
+			    )
+			)
+		formatString: 0
+		displayFolder: Operational Efficiency
+		lineageTag: f7fa341a-d00e-4c60-a524-8297851e2b62
+
+	measure 'Completed Work Orders With Due Date' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    NOT ISBLANK('Fact Workorders'[completed_at]),
+			    NOT ISBLANK('Fact Workorders'[Due At])
+			)
+		formatString: 0
+		displayFolder: Operational Efficiency
+		lineageTag: e5ad3879-4cf4-40ac-8968-8d336639e8ce
+
+	measure 'On-Time Completion Rate' =
+			
+			DIVIDE(
+			    [On-Time Completed Work Orders],
+			    [Completed Work Orders With Due Date],
+			    0
+			)
+		displayFolder: Operational Efficiency
+		lineageTag: 65cdef66-600f-4cb7-a9d1-5dc414521bc9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Assets' =
+			
+			DISTINCTCOUNTNOBLANK('Dim Asset'[Asset Identity])
+		formatString: 0
+		displayFolder: Asset Analytics
+		lineageTag: 74804da1-67dc-4fd4-b6bf-5056971c3986
+
+	measure 'In-Service Assets' =
+			
+			CALCULATE(
+			    [Total Assets],
+			    'Dim Asset'[asset_status] = "IS"
+			)
+		formatString: 0
+		displayFolder: Asset Analytics
+		lineageTag: bbe123c7-140b-4171-a743-9aacc7295dd5
+
+	measure 'In-Service Asset %' =
+			
+			DIVIDE(
+			    [In-Service Assets],
+			    [Total Assets],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Asset Analytics
+		lineageTag: 72443502-fae2-4797-9ceb-1e2abb3c5d60
+
+	measure 'Total Asset Value' =
+			
+			SUM('Dim Asset'[Asset Value])
+		displayFolder: Asset Analytics
+		lineageTag: 87615907-436c-4e82-b942-1f561e77eedc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Asset Value' =
+			
+			AVERAGE('Dim Asset'[Asset Value])
+		displayFolder: Asset Analytics
+		lineageTag: 2915d975-01a6-4f09-8344-8d8229bd499f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Assets Under Repair' =
+			
+			CALCULATE(
+			    [Total Assets],
+			    'Dim Asset'[asset_status] = "RIH"
+			)
+		formatString: 0
+		displayFolder: Asset Analytics
+		lineageTag: b7258684-73b8-410c-b5e8-663e22010461
+
+	measure 'Suspended Assets' =
+			
+			CALCULATE(
+			    [Total Assets],
+			    'Dim Asset'[asset_status]
+			        IN {"SUS", "SUSL", "SUSN"}
+			)
+		formatString: 0
+		displayFolder: Asset Analytics
+		lineageTag: 31757e55-0f47-4bd2-a6fd-89bcec71a57d
+
+	measure 'Total Material Records' =
+			
+			COUNTROWS('Fact Transaction Details')
+		formatString: 0
+		displayFolder: Material Analytics
+		lineageTag: 46256b8d-79c8-4a93-95e9-d7a1cc3e0e22
+
+	measure 'Total Distinct Parts' =
+			
+			CALCULATE(
+			    COUNTROWS('Dim Part'),
+			    'Dim Part'[is_missing_part] = FALSE()
+			)
+		formatString: 0
+		displayFolder: Material Analytics
+		lineageTag: 619bc296-d583-4335-af3a-84e9ca3da257
+
+	measure 'Net Material Transaction Value' =
+			
+			SUMX(
+			    'Fact Transaction Details',
+			    'Fact Transaction Details'[Quantity]
+			    * 'Fact Transaction Details'[Unit Price]
+			)
+		displayFolder: Material Analytics
+		lineageTag: 784a6382-a89a-4a6f-97d1-6d38b9f501de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Material Issue Value' =
+			
+			CALCULATE(
+			    [Net Material Transaction Value],
+			    'Fact Transaction Details'[Detail Type] = "I"
+			)
+		displayFolder: Material Analytics
+		lineageTag: e97e38c3-b1ea-47e6-8d35-9fa139e5899e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Material Receipt Value' =
+			
+			CALCULATE(
+			    [Net Material Transaction Value],
+			    'Fact Transaction Details'[Detail Type] = "RECV"
+			)
+		displayFolder: Material Analytics
+		lineageTag: 4346940b-f8b1-4647-a9fd-1621b2eb8c4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Unit Price' =
+			
+			AVERAGE('Fact Transaction Details'[Unit Price])
+		displayFolder: Material Analytics
+		lineageTag: 1e84ccbf-233a-4839-9fc7-5f69abc2b594
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Material Quantity' =
+			
+			IF(
+			    HASONEVALUE('Dim Part'[Part Uom])
+			        && NOT ISBLANK(SELECTEDVALUE('Dim Part'[Part Uom])),
+			    SUM('Fact Transaction Details'[Quantity]),
+			    BLANK()
+			)
+		displayFolder: Material Analytics
+		lineageTag: 35ae35de-12a3-4b17-9237-47f5289da7e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Cost by Work Order' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    KEEPFILTERS(
+			        TREATAS(
+			            FILTER(
+			                VALUES('Fact Workorders'[Workorder Identity]),
+			                NOT ISBLANK('Fact Workorders'[Workorder Identity])
+			            ),
+			            'Fact Labor'[Workorder Identity]
+			        )
+			    )
+			)
+		displayFolder: Cross Table Analytics
+		lineageTag: a711029c-1726-46c2-a7a6-e6cc0bc25712
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Hours by Work Order' =
+			
+			CALCULATE(
+			    [Total Labor Hours],
+			    KEEPFILTERS(
+			        TREATAS(
+			            FILTER(
+			                VALUES('Fact Workorders'[Workorder Identity]),
+			                NOT ISBLANK('Fact Workorders'[Workorder Identity])
+			            ),
+			            'Fact Labor'[Workorder Identity]
+			        )
+			    )
+			)
+		displayFolder: Cross Table Analytics
+		lineageTag: faa2b65a-5209-4870-bf5d-4e4509a12ae4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Material Issue Value by Work Order' =
+			
+			CALCULATE(
+			    [Material Issue Value],
+			    KEEPFILTERS(
+			        TREATAS(
+			            FILTER(
+			                VALUES('Fact Workorders'[Workorder Identity]),
+			                NOT ISBLANK('Fact Workorders'[Workorder Identity])
+			            ),
+			            'Fact Transaction Details'[Workorder Identity]
+			        )
+			    )
+			)
+		displayFolder: Cross Table Analytics
+		lineageTag: 5b36298a-fbcb-45fb-ac16-41c27e2a5f98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Maintenance Cost by Work Order' =
+			
+			[Labor Cost by Work Order]
+			    + [Material Issue Value by Work Order]
+		displayFolder: Cross Table Analytics
+		lineageTag: a51774d5-6fc5-4e76-bbeb-286abc77e471
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Maintenance Cost per Work Order' =
+			
+			DIVIDE(
+			    [Estimated Maintenance Cost by Work Order],
+			    [Total Work Orders],
+			    0
+			)
+		displayFolder: Cross Table Analytics
+		lineageTag: b6b077ac-f9bd-406c-bd73-cb987baf4911
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Labor Hours per Work Order' =
+			
+			DIVIDE(
+			    [Labor Hours by Work Order],
+			    [Total Work Orders],
+			    0
+			)
+		displayFolder: Cross Table Analytics
+		lineageTag: 4d375881-6101-4a55-91cb-10f04a669e84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Cost YTD' =
+			
+			TOTALYTD(
+			    [Total Labor Cost],
+			    'Dim Date'[Calendar Date]
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 4f1cbf0f-3987-4068-a94c-7cf4f1a8a450
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Cost Previous Year' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    SAMEPERIODLASTYEAR('Dim Date'[Calendar Date])
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 887dbc82-78a3-4aa5-b0a8-e6d7c9091609
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Cost YoY %' =
+			
+			DIVIDE(
+			    [Total Labor Cost] - [Labor Cost Previous Year],
+			    [Labor Cost Previous Year]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Time Intelligence
+		lineageTag: b281342e-e9e5-4fa4-a5c2-f3110981e397
+
+	measure 'Labor Cost Previous Month' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    DATEADD('Dim Date'[Calendar Date], -1, MONTH)
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 85ae380a-77a6-4a54-8e3f-a2186918e8cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor Cost MoM %' =
+			
+			DIVIDE(
+			    [Total Labor Cost] - [Labor Cost Previous Month],
+			    [Labor Cost Previous Month]
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 0e513ab2-16cd-4e8f-8f34-53422f920bcb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Work Orders YTD' =
+			
+			TOTALYTD(
+			    [Total Work Orders],
+			    'Dim Date'[Calendar Date]
+			)
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: f18f8c03-3e78-47f2-8248-40b26e53beac
+
+	measure 'Work Orders Previous Year' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    SAMEPERIODLASTYEAR('Dim Date'[Calendar Date])
+			)
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: 21752623-cdc7-41c7-8eec-675d309f597f
+
+	measure 'Work Orders YoY %' =
+			
+			DIVIDE(
+			    [Total Work Orders] - [Work Orders Previous Year],
+			    [Work Orders Previous Year]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Time Intelligence
+		lineageTag: 5daae3ec-3b0b-4769-8e8e-677b2d90b423
+
+	measure 'Rolling 12 Month Labor Cost' =
+			
+			CALCULATE(
+			    [Total Labor Cost],
+			    DATESINPERIOD(
+			        'Dim Date'[Calendar Date],
+			        MAX('Dim Date'[Calendar Date]),
+			        -12,
+			        MONTH
+			    )
+			)
+		displayFolder: Time Intelligence
+		lineageTag: d852e2aa-da70-4d70-abd2-7ddf1052a200
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor DQ Issues' =
+			
+			CALCULATE(
+			    [Total Labor Records],
+			    'Fact Labor'[silver_dq_issue] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: 38a9cd52-be99-46f5-be9b-55d177f21c80
+
+	measure 'Labor DQ Pass Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Labor Records],
+			        'Fact Labor'[silver_dq_issue] = FALSE()
+			    ),
+			    [Total Labor Records]
+			)
+		displayFolder: Data Quality
+		lineageTag: 2df1436f-d737-44b7-9c92-c743fc027e62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Negative Labor Cost Records' =
+			
+			CALCULATE(
+			    [Total Labor Records],
+			    'Fact Labor'[negative_cost_flag] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: 94a82e87-02d2-4949-97fb-573ef809eec5
+
+	measure 'Zero Labor Rate Records' =
+			
+			CALCULATE(
+			    [Total Labor Records],
+			    'Fact Labor'[zero_rate_flag] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: 4d512e1a-0c59-4455-a7c2-62b94b12cefa
+
+	measure 'Ambiguous Asset References' =
+			
+			CALCULATE(
+			    [Total Work Orders],
+			    'Fact Workorders'[asset_reference_ambiguous] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: 6c6fd5c8-4c9f-49f3-bd45-7957fdb32b1f
+
+	measure 'Missing Part References' =
+			
+			CALCULATE(
+			    [Total Material Records],
+			    'Dim Part'[is_missing_part] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: 50952619-0ad6-48e9-a5ce-1e783ea37980
+
+	measure 'Material DQ Issues' =
+			
+			CALCULATE(
+			    [Total Material Records],
+			    'Fact Transaction Details'[silver_dq_issue] = TRUE()
+			)
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: f506327d-5b46-44b2-b6e4-1be96e1947b3
+
+	partition 'All Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Key Measures" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Key Measures", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Key Measures"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

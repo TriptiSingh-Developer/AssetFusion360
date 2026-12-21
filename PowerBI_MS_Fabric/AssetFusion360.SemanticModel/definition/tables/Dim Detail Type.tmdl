@@ -1,0 +1,77 @@
+table 'Dim Detail Type'
+	lineageTag: 0b2e3951-458d-4996-9708-c1aaab1103b5
+
+	column detail_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0f5639f-17b6-4fd0-9e08-20205e783579
+		summarizeBy: none
+		sourceColumn: detail_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Type'
+		dataType: string
+		lineageTag: ea58a98c-f90e-48b8-888c-af773005cd00
+		summarizeBy: none
+		sourceColumn: Detail Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_type
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d4e72815-f46a-4a3b-8666-1413229b6ccc
+		summarizeBy: none
+		sourceColumn: is_missing_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_detail_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a1411fd-cef8-4f48-b6f1-29cd55a6f664
+		summarizeBy: none
+		sourceColumn: source_detail_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Type Name'
+		dataType: string
+		lineageTag: 1d05f0eb-586a-44b2-aa68-c90032dfb55c
+		summarizeBy: none
+		sourceColumn: Detail Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Detail Type' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_detail_type_assetfusion360_workspace_Table = Source{[Item="dim_detail_type",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_detail_type_assetfusion360_workspace_Table, "detail_type_name", each if [detail_type] = "CORR" then "Inventory Correction"
+				else if [detail_type] = "I" then "Material Issue"
+				else if [detail_type] = "MISC" then "Miscellaneous Transaction"
+				else if [detail_type] = "RECV" then "Material Receipt"
+				else if [detail_type] = "STTK" then "Stock Taking"
+				else [detail_type]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"detail_type", "Detail Type"}, {"detail_type_name", "Detail Type Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

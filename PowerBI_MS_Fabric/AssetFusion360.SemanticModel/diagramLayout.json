@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 602.05129770132214,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2068.6311597679564,
+            "y": 372.627860727938
+          },
+          "nodeIndex": "All Measures",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1784.6311597679564,
+            "y": 0
+          },
+          "nodeIndex": "Dim Asset",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 4.1666666666666679
+          },
+          "nodeIndex": "Dim Date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1015.9647009853086,
+            "y": 10.416666666666668
+          },
+          "nodeIndex": "Dim Detail Type",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 753.49938461690635,
+            "y": 12.5
+          },
+          "nodeIndex": "Dim Part",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1268.070777056402,
+            "y": 8.3333333333333357
+          },
+          "nodeIndex": "Dim Transaction Status",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1525.6311597679569,
+            "y": 4.1666666666666661
+          },
+          "nodeIndex": "Dim Transaction Type",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 244.62007507710817,
+            "y": 6.25
+          },
+          "nodeIndex": "Dim Workorder Priority",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 494.16319445070087,
+            "y": 12.5
+          },
+          "nodeIndex": "Dim Workorder Type",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 987.5,
+            "y": 549.255721455876
+          },
+          "nodeIndex": "Fact Labor",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 131.40206726401317,
+            "y": 535.41548518257969
+          },
+          "nodeIndex": "Fact Transaction Details",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.1583907519544,
+            "y": 543.64662382809991
+          },
+          "nodeIndex": "Fact Transactions",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 566.44958445041959,
+            "y": 516.50313784298157
+          },
+          "nodeIndex": "Fact Workorders",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1766.4773136141105,
+            "y": 459.08939918947647
+          },
+          "nodeIndex": "bridge_asset_code",
+          "nodeLineageTag": "38bc90b5-7ccf-4581-809f-97a76cd82774",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 65,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

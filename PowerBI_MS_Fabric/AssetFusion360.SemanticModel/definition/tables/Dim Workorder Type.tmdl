@@ -1,0 +1,64 @@
+table 'Dim Workorder Type'
+	lineageTag: 32340ecc-32c1-4873-a5d7-91ed4c241e76
+
+	column workorder_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9f7a18da-a8bb-4521-90e2-c1119d125b58
+		summarizeBy: none
+		sourceColumn: workorder_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Type'
+		dataType: string
+		lineageTag: 682b7295-901a-44f6-9f70-ee5525572808
+		summarizeBy: none
+		sourceColumn: Workorder Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_workorder_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 756c6192-5380-4c7c-a16a-3c0fd5593b97
+		summarizeBy: none
+		sourceColumn: source_workorder_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Type Name'
+		dataType: string
+		lineageTag: 4295f432-1040-409a-948f-0680ae2d416f
+		summarizeBy: none
+		sourceColumn: Workorder Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Workorder Type' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_workorder_type_assetfusion360_workspace_Table = Source{[Item="dim_workorder_type",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_workorder_type_assetfusion360_workspace_Table, "workorder_type_name", each if [workorder_type] = null or [workorder_type] = "" then "Not Specified"
+				else if [workorder_type] = "IN" then "Inspection"
+				else if [workorder_type] = "JOB" then "Job Work Order"
+				else if [workorder_type] = "PPM" then "Planned Preventive Maintenance"
+				else [workorder_type]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"workorder_type", "Workorder Type"}, {"workorder_type_name", "Workorder Type Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

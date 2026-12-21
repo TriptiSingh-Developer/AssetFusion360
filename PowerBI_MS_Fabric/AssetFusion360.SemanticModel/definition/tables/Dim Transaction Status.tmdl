@@ -1,0 +1,76 @@
+table 'Dim Transaction Status'
+	lineageTag: 80e36f0f-74f3-423a-9ad2-ce0d4b7e6961
+
+	column transaction_status_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1adbbfcc-7ac5-4706-8b21-5289362ab2f7
+		summarizeBy: none
+		sourceColumn: transaction_status_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Status'
+		dataType: string
+		lineageTag: 4e536094-d459-4904-b638-422b33d0f08b
+		summarizeBy: none
+		sourceColumn: Transaction Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_status
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2ddab6f0-6838-47e0-8479-f33942777fca
+		summarizeBy: none
+		sourceColumn: is_missing_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_transaction_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ed641eb-94fd-400d-9efa-fbddf188f8ea
+		summarizeBy: none
+		sourceColumn: source_transaction_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Status Name'
+		dataType: string
+		lineageTag: 05e94a41-6e7a-4448-a40f-920426b6d600
+		summarizeBy: none
+		sourceColumn: Transaction Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Transaction Status' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_transaction_status_assetfusion360_workspace_Table = Source{[Item="dim_transaction_status",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_transaction_status_assetfusion360_workspace_Table, "transaction_status_name", each if [transaction_status] = null or [transaction_status] = "" then "Not Specified"
+				else if [transaction_status] = "A" then "Approved"
+				else if [transaction_status] = "C" then "Cancelled"
+				else if [transaction_status] = "U" then "Unfinished"
+				else [transaction_status]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"transaction_status", "Transaction Status"}, {"transaction_status_name", "Transaction Status Name"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

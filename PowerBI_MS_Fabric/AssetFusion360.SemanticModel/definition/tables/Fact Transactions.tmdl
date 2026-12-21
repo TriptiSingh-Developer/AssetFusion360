@@ -1,0 +1,318 @@
+table 'Fact Transactions'
+	lineageTag: 9ce67233-ec2f-478b-9f02-afab0fbac8ff
+
+	column 'Transaction Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 39a61d17-ee34-4252-a96c-60b99b67d40e
+		summarizeBy: sum
+		sourceColumn: Transaction Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_code
+		dataType: string
+		isHidden
+		lineageTag: 7a468095-f7ec-4758-9703-7c584f6fd459
+		summarizeBy: none
+		sourceColumn: transaction_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_code_numeric
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff24cffb-cd45-4df3-ac33-d3bb157677e7
+		summarizeBy: sum
+		sourceColumn: transaction_code_numeric
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Description'
+		dataType: string
+		lineageTag: efaabf10-8300-4ac0-a591-bb7a03e1f5b9
+		summarizeBy: none
+		sourceColumn: Transaction Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 8e4a16ea-ebac-4942-a06a-d0d1e8595023
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Status'
+		dataType: string
+		lineageTag: 93332e44-60bc-4fc4-92ca-837f65bf6b36
+		summarizeBy: none
+		sourceColumn: Transaction Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_code
+		dataType: string
+		isHidden
+		lineageTag: 205a2347-afd9-4975-936e-9e07db703c89
+		summarizeBy: none
+		sourceColumn: request_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Request Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4d0d33f-18b4-4704-94ab-0f90ee6b5475
+		summarizeBy: sum
+		sourceColumn: Request Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_entity
+		dataType: string
+		isHidden
+		lineageTag: a93643c8-98ea-4e04-8a54-0f7240d0926b
+		summarizeBy: none
+		sourceColumn: from_entity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_code
+		dataType: string
+		isHidden
+		lineageTag: 136a3e9a-6684-4213-8dc0-5584344f314c
+		summarizeBy: none
+		sourceColumn: from_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_entity
+		dataType: string
+		isHidden
+		lineageTag: af93b87e-ff74-4457-afc3-e8dbf0b9af14
+		summarizeBy: none
+		sourceColumn: to_entity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_code
+		dataType: string
+		isHidden
+		lineageTag: 2ab3aac4-59e3-4a4d-abee-2d4253819dc9
+		summarizeBy: none
+		sourceColumn: to_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7e05aaba-60e3-4794-b35a-1d484b4c4fe7
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 17092cb6-02dc-4185-8c31-1de6f0e0945f
+		summarizeBy: none
+		sourceColumn: Created At
+
+		variation Variation
+			isDefault
+			relationship: a8b5035f-0b59-4a1a-809f-2b8bd1920886
+			defaultHierarchy: LocalDateTable_600e364e-52f6-4f14-9c67-9c4207755e4d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 36bb62fc-efb6-440c-9e26-8c94fa4b0864
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: 86a64411-4b8e-4b44-9d1d-0cc302c769f3
+			defaultHierarchy: LocalDateTable_169c849e-da9b-4fe5-8dd7-387ef24e5d86.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 661b19fc-86ab-464f-aa48-28e126a68b43
+		summarizeBy: sum
+		sourceColumn: update_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_code_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de6fd23b-98f8-4886-ac14-aec07954f434
+		summarizeBy: none
+		sourceColumn: dq_transaction_code_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_identity_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 90f73077-3d30-4523-8e2e-66f88983af5d
+		summarizeBy: none
+		sourceColumn: dq_transaction_identity_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_request_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f745cf2d-b9fc-42f4-bf94-63a0487f0e4f
+		summarizeBy: none
+		sourceColumn: dq_transaction_request_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_updatecount_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc155186-bc7b-457f-a912-6fc4a27c09c8
+		summarizeBy: none
+		sourceColumn: dq_transaction_updatecount_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_date_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9fcb5ed3-c469-4bc6-8b20-2f556b36eb04
+		summarizeBy: none
+		sourceColumn: dq_transaction_date_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_created_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5eab9808-f729-4f8d-bcae-7a7cddb43d3d
+		summarizeBy: none
+		sourceColumn: dq_transaction_created_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_transaction_updated_invalid
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb719ea0-39b2-4b9e-949b-a0a89695c0ca
+		summarizeBy: none
+		sourceColumn: dq_transaction_updated_invalid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column silver_dq_issue
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 062ca126-8fa8-4b6e-b283-ad07e751f803
+		summarizeBy: none
+		sourceColumn: silver_dq_issue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 1b708124-84a9-4691-888f-1df7c4e9f050
+		summarizeBy: none
+		sourceColumn: source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_batch
+		dataType: string
+		isHidden
+		lineageTag: 69ced6a5-02f9-43d7-ac0d-994d013b0c22
+		summarizeBy: none
+		sourceColumn: source_batch
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_ingested_at
+		dataType: string
+		isHidden
+		lineageTag: bb2884c5-5dcc-40c1-a323-4dfaba5a43b0
+		summarizeBy: none
+		sourceColumn: source_ingested_at
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Transactions' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    fact_transactions_assetfusion360_workspace_Table = Source{[Item="fact_transactions",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(fact_transactions_assetfusion360_workspace_Table,{{"created_at", "Created At"}, {"request_identity", "Request Identity"}, {"transaction_date", "Transaction Date"}, {"transaction_description", "Transaction Description"}, {"transaction_identity", "Transaction Identity"}, {"transaction_status", "Transaction Status"}, {"transaction_type", "Transaction Type"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

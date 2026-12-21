@@ -1,0 +1,150 @@
+table 'Dim Asset'
+	lineageTag: d313299d-a2ae-4eca-8eeb-1fac2c544838
+
+	column 'Asset Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: e7725e2b-25c2-4173-884c-1e3817e4b9c2
+		summarizeBy: none
+		sourceColumn: Asset Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_code
+		dataType: string
+		isHidden
+		lineageTag: b28a0603-8981-4891-9cb8-2b36a184d169
+		summarizeBy: none
+		sourceColumn: asset_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_status
+		dataType: string
+		isHidden
+		lineageTag: 5cdd0329-717c-4066-843e-16c07ddfcb03
+		summarizeBy: none
+		sourceColumn: asset_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_asset_code
+		dataType: string
+		isHidden
+		lineageTag: d1d5aa22-da29-463e-aed7-bd77e96c7e95
+		summarizeBy: none
+		sourceColumn: parent_asset_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commissioned At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e4b1991d-94d5-4d83-858d-6b46af00a879
+		summarizeBy: none
+		sourceColumn: Commissioned At
+
+		variation Variation
+			isDefault
+			relationship: b39a4170-1eb7-4d63-a4f9-e41ed10bb93d
+			defaultHierarchy: LocalDateTable_93ce5c94-fca4-43f8-8369-9a9187bbf633.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Value'
+		dataType: double
+		lineageTag: ef716afc-5d06-4ee7-bc93-73244469df53
+		summarizeBy: sum
+		sourceColumn: Asset Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column asset_code_match_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad0a0f41-a260-4cf3-afc7-0a4cc1f2aea3
+		summarizeBy: sum
+		sourceColumn: asset_code_match_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_code_ambiguous
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a9437fad-832e-4c4c-be4a-443d88ac9726
+		summarizeBy: none
+		sourceColumn: asset_code_ambiguous
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_code_placeholder
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55ab5212-ac46-4240-a624-e8e6c37abcbb
+		summarizeBy: none
+		sourceColumn: asset_code_placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: f9f25804-6615-4fb4-af88-a46544e93cf1
+		summarizeBy: none
+		sourceColumn: source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Status Name'
+		dataType: string
+		lineageTag: 7f8f066f-059d-43a5-a7bd-7f9b10e079f1
+		summarizeBy: none
+		sourceColumn: Asset Status Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Asset' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    dim_asset_assetfusion360_workspace_Table = Source{[Item="dim_asset",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dim_asset_assetfusion360_workspace_Table, each ([asset_code] <> "*")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "asset_status_name", each if [asset_status] = "D" then "Disposed"
+				else if [asset_status] = "I" then "Installed"
+				else if [asset_status] = "IS" then "In Service"
+				else if [asset_status] = "RIH" then "Repair In-House"
+				else if [asset_status] = "RMA" then "Return Merchandise Authorization"
+				else if [asset_status] = "RTV" then "Return to Vendor"
+				else if [asset_status] = "S" then "In Storage"
+				else if [asset_status] = "SUS" then "Suspended"
+				else [asset_status]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"asset_identity", "Asset Identity"}, {"asset_status_name", "Asset Status Name"}, {"asset_value", "Asset Value"}, {"commissioned_at", "Commissioned At"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

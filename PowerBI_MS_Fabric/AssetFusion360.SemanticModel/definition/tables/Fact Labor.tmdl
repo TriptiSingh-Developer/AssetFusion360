@@ -1,0 +1,232 @@
+table 'Fact Labor'
+	lineageTag: 2ca877f5-1ec1-42e3-9567-01873b0ad4a9
+
+	column 'Labor Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54f24907-76b6-4cea-a621-58e14c2e85d8
+		summarizeBy: sum
+		sourceColumn: Labor Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Code'
+		dataType: string
+		lineageTag: 46f457a0-e0cf-418b-9ecd-cd7e13e6b91b
+		summarizeBy: none
+		sourceColumn: Workorder Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d0539ed-246d-4790-bccf-667cf10bb502
+		summarizeBy: sum
+		sourceColumn: Workorder Identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workorder Match Status'
+		dataType: string
+		lineageTag: ac43dbf0-55ad-442f-a4a4-83676e4fa4e1
+		summarizeBy: none
+		sourceColumn: Workorder Match Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b9414cb0-e69b-4bff-937f-b8148cb5473f
+		summarizeBy: none
+		sourceColumn: Labor Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Activity'
+		dataType: string
+		isHidden
+		lineageTag: fb5a417c-00d2-4f54-a052-f2338b42eee8
+		summarizeBy: none
+		sourceColumn: Labor Activity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trade
+		dataType: string
+		lineageTag: a5740dfd-2210-4986-b741-552f0c55ee24
+		summarizeBy: none
+		sourceColumn: Trade
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation_type
+		dataType: string
+		isHidden
+		lineageTag: 26d9d440-626e-43f6-a901-bbc44f3ea5bf
+		summarizeBy: none
+		sourceColumn: occupation_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Hours'
+		dataType: double
+		lineageTag: dd0c63ab-e84f-4010-864b-ae45d27b52ef
+		summarizeBy: sum
+		sourceColumn: Labor Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Labor Rate'
+		dataType: double
+		lineageTag: a4d522aa-0111-499c-b819-2d15bbd205e5
+		summarizeBy: sum
+		sourceColumn: Labor Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Labor Cost'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8bd08f51-8601-40b9-b4b9-c48a89410e01
+		summarizeBy: sum
+		sourceColumn: Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Correction Code'
+		dataType: string
+		isHidden
+		lineageTag: 02cb67c9-4037-4113-b767-23e44034d61e
+		summarizeBy: none
+		sourceColumn: Correction Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Description'
+		dataType: string
+		lineageTag: 9551fdcd-2797-4473-b2ce-f43e98b6de88
+		summarizeBy: none
+		sourceColumn: Labor Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Labor Code'
+		dataType: string
+		lineageTag: 40947db2-20f0-4785-a6f2-fd7fc90aadb1
+		summarizeBy: none
+		sourceColumn: Labor Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_hours_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de222569-c155-4a46-afdd-5009b48fb237
+		summarizeBy: none
+		sourceColumn: negative_hours_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_cost_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eff15aa3-4cac-428f-9828-5128510ce20b
+		summarizeBy: none
+		sourceColumn: negative_cost_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_rate_flag
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a3e8bf06-d8b2-449a-9221-cc8ea837f7e5
+		summarizeBy: none
+		sourceColumn: zero_rate_flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column silver_dq_issue
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 43d3241f-795b-44da-bea6-03d2175c0568
+		summarizeBy: none
+		sourceColumn: silver_dq_issue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 2355588d-84aa-47ab-a588-1646c1d512f1
+		summarizeBy: none
+		sourceColumn: source_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_batch
+		dataType: string
+		isHidden
+		lineageTag: fd487809-4807-4e56-ab8f-fbc3e6eea2aa
+		summarizeBy: none
+		sourceColumn: source_batch
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Occupation Type Name'
+		dataType: string
+		lineageTag: f7a46eb2-7d18-4755-9a60-a2331414d890
+		summarizeBy: none
+		sourceColumn: Occupation Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Labor' = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-129a0b7a-9ab7.cloud.databricks.com", "/sql/1.0/warehouses/14d002059e45adbb", [Catalog="workspace", Database="assetfusion360", QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    fact_labor_assetfusion360_workspace_Table = Source{[Item="fact_labor",Schema="assetfusion360",Catalog="workspace",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(fact_labor_assetfusion360_workspace_Table, "occupation_type_name", each if [occupation_type] = null or [occupation_type] = "" then "Not Specified"
+				else if [occupation_type] = "N" then "Normal Time"
+				else if [occupation_type] = "O" then "Overtime"
+				else [occupation_type]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"correction_code", "Correction Code"}, {"labor_activity", "Labor Activity"}, {"labor_code", "Labor Code"}, {"labor_cost", "Labor Cost"}, {"labor_date", "Labor Date"}, {"labor_description", "Labor Description"}, {"labor_hours", "Labor Hours"}, {"labor_identity", "Labor Identity"}, {"labor_rate", "Labor Rate"}, {"occupation_type_name", "Occupation Type Name"}, {"trade", "Trade"}, {"workorder_code", "Workorder Code"}, {"workorder_identity", "Workorder Identity"}, {"workorder_match_status", "Workorder Match Status"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
