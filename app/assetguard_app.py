@@ -1629,6 +1629,8 @@ elif page == "Maintenance Case Search":
                             )
 
                     except Exception:
+                        import traceback
+                        traceback.print_exc()
 
                         actual_method = "Keyword Search (Fallback)"
 
